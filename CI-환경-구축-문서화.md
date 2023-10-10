@@ -30,13 +30,14 @@ jobs:
       - name: Test with Gradle
         run: ./gradlew test
 ```
+
 # 2. 환경 구성 순서
 ## 1. ci.yml을 생성하여 Workflow 설정 파일을 만들고 ".github/workflows" 디렉토리를 만들어 저장
 <img width="1688" alt="image" src="https://github.com/YBE-Team-Cook/Community/assets/114489245/8993c983-4f86-487f-85f1-c90412eda037">
 
 ## 2. Workflow 작성
 #### 1. Workflow 이름 작성 : Java CI with Gradle
-#### 2. Event 작성 : push,pull_request 실행 시 발생
+#### 2. Event 작성 : 모든 브랜치에서 push,pull_request 실행 시 발생
 <img width="521" alt="image" src="https://github.com/YBE-Team-Cook/Community/assets/114489245/90f0db25-d3ca-4fd6-9be8-3b98b94ff781">
 
 #### 3. jobs/step 작성
