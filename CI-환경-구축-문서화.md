@@ -56,7 +56,48 @@ jobs:
 5) Test with Gradle : Jacoco를 활용한 테스트 및 Gradle 실행
 <img width="411" alt="image" src="https://github.com/YBE-Team-Cook/Community/assets/114489245/f3f91425-aa5c-4ebd-a7a6-4851e1348f5f">
 
-# 3. CI 환경 구성 결과
+
+# 3. JaCoCo 설정
+
+## 1. build.gradle 설정 코드
+```
+plugins {
+    id 'jacoco'
+}
+
+jacocoTestReport{
+    reports {
+        html.required = true
+        xml.required = false
+        csv.required = false
+        html.outputLocation = layout.buildDirectory.dir("jacocoHtml")
+    }
+    finalizedBy jacocoTestCoverageVerification
+}
+
+jacocoTestCoverageVerification {
+    violationRules {
+        rule{
+            element = 'BUNDLE'
+
+            limit {
+                counter = 'INSTRUCTION'
+                value = "COVEREDRATIO"
+                minimum = 0.8
+            }
+        }
+    }
+}
+```
+
+## 2. 코드 커버리지 설정
+- element: BUNDLE (전체 프로젝트 단위)
+- counter: INSTRUCTION (바이트 코드 기준)
+- minimum: 0.8
+프로젝트 전체 코드의 바이트 코드를 기준으로 테스트 코드가 최소 0.8 이상의 비율로 테스팅 되어야 통과 되도록 설정
+
+
+# 4. CI 환경 구성 결과
 
 ## 1. 성공 케이스
 
