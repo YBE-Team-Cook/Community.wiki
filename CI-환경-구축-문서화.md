@@ -93,7 +93,7 @@ jacocoTestCoverageVerification {
 ## 2. 코드 커버리지 설정
 - element: BUNDLE (전체 프로젝트 단위)
 - counter: INSTRUCTION (바이트 코드 기준)
-- minimum: 0.8  
+- minimum: 0.8<br>
   프로젝트 전체 코드의 바이트 코드를 기준으로 테스트 코드가 최소 0.8 이상의 비율로 테스팅 되어야 통과 되도록 설정
 
 
